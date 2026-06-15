@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full">
+ <head><script src="/_sdk/telemetry_sdk.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Burger Hub</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <style>
+    .font-display { font-family: 'Bebas Neue', cursive; }
+    .font-body { font-family: 'DM Sans', sans-serif; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+    @keyframes slideUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+    .animate-float { animation: float 3s ease-in-out infinite; }
+    .anim-up { animation: slideUp 0.6s ease forwards; opacity:0; }
+    .anim-up-1 { animation-delay: 0.1s; }
+    .anim-up-2 { animation-delay: 0.2s; }
+    .anim-up-3 { animation-delay: 0.3s; }
+    .anim-up-4 { animation-delay: 0.4s; }
+    .anim-up-5 { animation-delay: 0.5s; }
+    .menu-card:hover { transform: translateY(-8px); }
+    .menu-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { dark: '#1a1a1a', red: '#e63946', yellow: '#ffb703', cream: '#fff8f0', light: '#f5f0eb' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-body bg-brand-cream text-brand-dark overflow-auto"><!-- Nav -->
+  <nav id="navbar" class="fixed top-0 left-0 w-full z-50 bg-brand-dark/95 backdrop-blur-sm">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-2"><span class="text-3xl">🍔</span> <span class="font-display text-2xl text-white tracking-wide">BURGER HUB</span>
+    </div>
+    <div class="hidden md:flex items-center gap-8"><a href="#menu" class="text-white/80 hover:text-brand-yellow transition">Cardápio</a> <a href="#about" class="text-white/80 hover:text-brand-yellow transition">Sobre</a> <a href="#contact" class="text-white/80 hover:text-brand-yellow transition">Contato</a>
+    </div><button id="mobile-btn" class="md:hidden text-white"><i data-lucide="menu" class="w-6 h-6"></i></button>
+   </div>
+   <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 flex flex-col gap-3"><a href="#menu" class="text-white/80 hover:text-brand-yellow transition">Cardápio</a> <a href="#about" class="text-white/80 hover:text-brand-yellow transition">Sobre</a> <a href="#contact" class="text-white/80 hover:text-brand-yellow transition">Contato</a>
+   </div>
+  </nav><!-- Hero -->
+  <header class="w-full pt-24 pb-16 md:pt-32 md:pb-24 px-4 relative overflow-hidden" style="background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);">
+   <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-8 md:gap-12">
+    <div class="flex-1 text-center md:text-left">
+     <h1 id="hero-title" class="font-display text-5xl sm:text-6xl md:text-8xl text-white leading-none anim-up anim-up-1">SABOR QUE<br><span class="text-brand-yellow">EXPLODE</span></h1>
+     <p id="hero-subtitle" class="mt-4 text-lg md:text-xl text-white/70 max-w-md mx-auto md:mx-0 anim-up anim-up-2">Ingredientes frescos, receitas artesanais e muito sabor em cada mordida.</p><button id="cta-btn" class="mt-8 px-8 py-4 bg-brand-red hover:bg-red-700 text-white font-bold text-lg rounded-full transition-all hover:scale-105 shadow-lg shadow-brand-red/30 anim-up anim-up-3"> PEÇA AGORA </button>
+    </div>
+    <div class="flex-1 flex justify-center anim-up anim-up-4">
+     <div class="animate-float text-[120px] sm:text-[160px] md:text-[200px] select-none">
+      🍔
+     </div>
+    </div>
+   </div>
+   <div class="absolute bottom-0 left-0 w-full h-16 bg-gradient-to-t from-brand-cream to-transparent"></div>
+  </header><!-- Features -->
+  <section class="w-full py-16 px-4">
+   <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6">
+    <div class="bg-white rounded-2xl p-6 text-center shadow-sm anim-up anim-up-2">
+     <div class="text-4xl mb-3">
+      🔥
+     </div>
+     <h3 class="font-bold text-lg">Na Brasa</h3>
+     <p class="text-sm text-gray-500 mt-1">Grelhados na hora com carvão especial</p>
+    </div>
+    <div class="bg-white rounded-2xl p-6 text-center shadow-sm anim-up anim-up-3">
+     <div class="text-4xl mb-3">
+      ⚡
+     </div>
+     <h3 class="font-bold text-lg">Super Rápido</h3>
+     <p class="text-sm text-gray-500 mt-1">Pronto em até 15 minutos</p>
+    </div>
+    <div class="bg-white rounded-2xl p-6 text-center shadow-sm anim-up anim-up-4">
+     <div class="text-4xl mb-3">
+      🌿
+     </div>
+     <h3 class="font-bold text-lg">Fresquinho</h3>
+     <p class="text-sm text-gray-500 mt-1">Ingredientes selecionados todo dia</p>
+    </div>
+   </div>
+  </section><!-- Menu -->
+  <section id="menu" class="w-full py-16 px-4 bg-white">
+   <div class="max-w-6xl mx-auto">
+    <h2 class="font-display text-4xl md:text-5xl text-center mb-2">NOSSO CARDÁPIO</h2>
+    <p class="text-center text-gray-500 mb-12">Escolha seu favorito</p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+     <div class="menu-card bg-brand-cream rounded-2xl p-6 cursor-pointer shadow-sm hover:shadow-xl">
+      <div class="text-6xl text-center mb-4">
+       🍔
+      </div>
+      <h3 class="font-bold text-xl text-center">Smash Burger</h3>
+      <p class="text-sm text-gray-500 text-center mt-2">Blend de carnes, cheddar, bacon crocante e molho especial</p>
+      <div class="flex items-center justify-between mt-4"><span class="font-display text-2xl text-brand-red">R$ 28,90</span> <button class="w-10 h-10 bg-brand-red text-white rounded-full flex items-center justify-center hover:bg-red-700 transition"><i data-lucide="plus" class="w-5 h-5"></i></button>
+      </div>
+     </div>
+     <div class="menu-card bg-brand-cream rounded-2xl p-6 cursor-pointer shadow-sm hover:shadow-xl">
+      <div class="text-6xl text-center mb-4">
+       🍟
+      </div>
+      <h3 class="font-bold text-xl text-center">Batata Loaded</h3>
+      <p class="text-sm text-gray-500 text-center mt-2">Fritas crocantes com cheddar, bacon e cebolinha</p>
+      <div class="flex items-center justify-between mt-4"><span class="font-display text-2xl text-brand-red">R$ 19,90</span> <button class="w-10 h-10 bg-brand-red text-white rounded-full flex items-center justify-center hover:bg-red-700 transition"><i data-lucide="plus" class="w-5 h-5"></i></button>
+      </div>
+     </div>
+     <div class="menu-card bg-brand-cream rounded-2xl p-6 cursor-pointer shadow-sm hover:shadow-xl">
+      <div class="text-6xl text-center mb-4">
+       🥤
+      </div>
+      <h3 class="font-bold text-xl text-center">Milk Shake</h3>
+      <p class="text-sm text-gray-500 text-center mt-2">Ovomaltine, Nutella ou Morango com chantilly</p>
+      <div class="flex items-center justify-between mt-4"><span class="font-display text-2xl text-brand-red">R$ 16,90</span> <button class="w-10 h-10 bg-brand-red text-white rounded-full flex items-center justify-center hover:bg-red-700 transition"><i data-lucide="plus" class="w-5 h-5"></i></button>
+      </div>
+     </div>
+     <div class="menu-card bg-brand-cream rounded-2xl p-6 cursor-pointer shadow-sm hover:shadow-xl">
+      <div class="text-6xl text-center mb-4">
+       🌮
+      </div>
+      <h3 class="font-bold text-xl text-center">Wrap Frango</h3>
+      <p class="text-sm text-gray-500 text-center mt-2">Frango grelhado, alface, tomate e molho ranch</p>
+      <div class="flex items-center justify-between mt-4"><span class="font-display text-2xl text-brand-red">R$ 22,90</span> <button class="w-10 h-10 bg-brand-red text-white rounded-full flex items-center justify-center hover:bg-red-700 transition"><i data-lucide="plus" class="w-5 h-5"></i></button>
+      </div>
+     </div>
+     <div class="menu-card bg-brand-cream rounded-2xl p-6 cursor-pointer shadow-sm hover:shadow-xl">
+      <div class="text-6xl text-center mb-4">
+       🧅
+      </div>
+      <h3 class="font-bold text-xl text-center">Onion Rings</h3>
+      <p class="text-sm text-gray-500 text-center mt-2">Anéis de cebola empanados com molho barbecue</p>
+      <div class="flex items-center justify-between mt-4"><span class="font-display text-2xl text-brand-red">R$ 14,90</span> <button class="w-10 h-10 bg-brand-red text-white rounded-full flex items-center justify-center hover:bg-red-700 transition"><i data-lucide="plus" class="w-5 h-5"></i></button>
+      </div>
+     </div>
+     <div class="menu-card bg-brand-cream rounded-2xl p-6 cursor-pointer shadow-sm hover:shadow-xl">
+      <div class="text-6xl text-center mb-4">
+       🍦
+      </div>
+      <h3 class="font-bold text-xl text-center">Sundae</h3>
+      <p class="text-sm text-gray-500 text-center mt-2">Sorvete artesanal com calda quente e amendoim</p>
+      <div class="flex items-center justify-between mt-4"><span class="font-display text-2xl text-brand-red">R$ 12,90</span> <button class="w-10 h-10 bg-brand-red text-white rounded-full flex items-center justify-center hover:bg-red-700 transition"><i data-lucide="plus" class="w-5 h-5"></i></button>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- About -->
+  <section id="about" class="w-full py-16 px-4">
+   <div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-10">
+    <div class="text-[100px] md:text-[140px]">
+     👨‍🍳
+    </div>
+    <div>
+     <h2 class="font-display text-4xl md:text-5xl mb-4">NOSSA HISTÓRIA</h2>
+     <p class="text-gray-600 leading-relaxed">Desde 2018, o Burger Hub nasceu da paixão por hambúrgueres artesanais. Cada receita é desenvolvida com ingredientes selecionados, blend exclusivo de carnes e muito amor. Nosso compromisso é entregar sabor e qualidade em cada pedido.</p>
+     <div class="flex gap-8 mt-6">
+      <div>
+       <span class="font-display text-3xl text-brand-red">50k+</span>
+       <p class="text-sm text-gray-500">Clientes felizes</p>
+      </div>
+      <div>
+       <span class="font-display text-3xl text-brand-red">4.9</span>
+       <p class="text-sm text-gray-500">Avaliação média</p>
+      </div>
+      <div>
+       <span class="font-display text-3xl text-brand-red">6</span>
+       <p class="text-sm text-gray-500">Anos de sabor</p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Contact -->
+  <section id="contact" class="w-full py-16 px-4 bg-brand-dark text-white">
+   <div class="max-w-4xl mx-auto text-center">
+    <h2 class="font-display text-4xl md:text-5xl mb-4">FALE CONOSCO</h2>
+    <p class="text-white/60 mb-8">Dúvidas, sugestões ou encomendas especiais</p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+     <div class="flex items-center gap-2 bg-white/10 rounded-full px-6 py-3">
+      <i data-lucide="phone" class="w-5 h-5 text-brand-yellow"></i><span>(11) 99999-0000</span>
+     </div>
+     <div class="flex items-center gap-2 bg-white/10 rounded-full px-6 py-3">
+      <i data-lucide="map-pin" class="w-5 h-5 text-brand-yellow"></i><span>Rua do Sabor, 123</span>
+     </div>
+     <div class="flex items-center gap-2 bg-white/10 rounded-full px-6 py-3">
+      <i data-lucide="clock" class="w-5 h-5 text-brand-yellow"></i><span>11h - 23h</span>
+     </div>
+    </div>
+   </div>
+  </section><!-- Footer -->
+  <footer class="w-full bg-black text-white/50 text-center py-6 px-4 text-sm">
+   © 2024 Burger Hub. Todos os direitos reservados.
+  </footer><!-- Cart toast -->
+  <div id="cart-toast" class="fixed bottom-6 right-6 bg-brand-dark text-white px-6 py-3 rounded-full shadow-2xl flex items-center gap-3 transition-all translate-y-20 opacity-0 z-50"><i data-lucide="shopping-bag" class="w-5 h-5 text-brand-yellow"></i> <span id="cart-msg">Item adicionado!</span>
+  </div>
+  <script>
+    // Mobile menu
+    document.getElementById('mobile-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+    document.querySelectorAll('#mobile-menu a').forEach(a => a.addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.add('hidden');
+    }));
+
+    // Add to cart toast
+    document.querySelectorAll('.menu-card button').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const name = btn.closest('.menu-card').querySelector('h3').textContent;
+        const toast = document.getElementById('cart-toast');
+        document.getElementById('cart-msg').textContent = `${name} adicionado!`;
+        toast.classList.remove('translate-y-20', 'opacity-0');
+        setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 2000);
+      });
+    });
+
+    // Intersection observer for animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.style.animationPlayState = 'running'; });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.anim-up').forEach(el => { el.style.animationPlayState = 'paused'; observer.observe(el); });
+
+    lucide.createIcons();
+
+    // Element SDK
+    const defaultConfig = {
+      hero_title: 'SABOR QUE EXPLODE',
+      hero_subtitle: 'Ingredientes frescos, receitas artesanais e muito sabor em cada mordida.',
+      cta_text: 'PEÇA AGORA',
+      primary_color: '#e63946',
+      secondary_color: '#1a1a1a',
+      text_color: '#1a1a1a',
+      accent_color: '#ffb703',
+      surface_color: '#ffffff',
+      font_family: 'DM Sans',
+      font_size: 16
+    };
+
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange: async (config) => {
+        const c = { ...defaultConfig, ...config };
+        document.getElementById('hero-title').innerHTML = c.hero_title.replace(/\n/g,'<br>').replace(/(EXPLODE|último)/i, `<span class="text-brand-yellow">$1</span>`);
+        document.getElementById('hero-subtitle').textContent = c.hero_subtitle;
+        document.getElementById('cta-btn').textContent = c.cta_text;
+
+        // Colors
+        document.querySelectorAll('.bg-brand-red, .menu-card button').forEach(el => { el.style.backgroundColor = c.primary_color; });
+        document.querySelectorAll('.text-brand-red').forEach(el => { el.style.color = c.primary_color; });
+
+        // Font
+        document.body.style.fontFamily = `${c.font_family}, DM Sans, sans-serif`;
+        const base = c.font_size;
+        document.getElementById('hero-subtitle').style.fontSize = `${base * 1.2}px`;
+      },
+      mapToCapabilities: (config) => {
+        const c = { ...defaultConfig, ...config };
+        return {
+          recolorables: [
+            { get: () => c.secondary_color, set: v => { c.secondary_color = v; window.elementSdk.setConfig({ secondary_color: v }); } },
+            { get: () => c.surface_color, set: v => { c.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+            { get: () => c.text_color, set: v => { c.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+            { get: () => c.primary_color, set: v => { c.primary_color = v; window.elementSdk.setConfig({ primary_color: v }); } },
+            { get: () => c.accent_color, set: v => { c.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); } }
+          ],
+          borderables: [],
+          fontEditable: { get: () => c.font_family, set: v => { c.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+          fontSizeable: { get: () => c.font_size, set: v => { c.font_size = v; window.elementSdk.setConfig({ font_size: v }); } }
+        };
+      },
+      mapToEditPanelValues: (config) => {
+        const c = { ...defaultConfig, ...config };
+        return new Map([
+          ['hero_title', c.hero_title],
+          ['hero_subtitle', c.hero_subtitle],
+          ['cta_text', c.cta_text]
+        ]);
+      }
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a0c23549944ef1ff',t:'MTc4MTUzMzE0OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
